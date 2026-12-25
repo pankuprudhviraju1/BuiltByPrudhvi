@@ -1,31 +1,33 @@
-# Resume Tailor
+# BuiltByPrudhvi
 
-Upload your resume, paste a job description, and get a one-page, ATS-friendly tailored resume — plus the job's keywords, a LaTeX version, and a score out of 100 with improvements.
+**Tailor a résumé to one job posting.** Upload a résumé and paste a job description to compare keywords, review suggested edits and export a one-page draft as PDF or LaTeX. The match score is a writing aid and cannot predict a hiring decision.
 
-It runs on **your** computer with **your** AI engine, so nobody else pays for your usage.
+[Résumé editor](src/routes/index.tsx) · [Model selection](src/components/EngineSetup.tsx) · [Local inference](src/lib/ollama-browser.ts)
+
+For my Next.js portfolio source, visit [RoleFit-AI](https://github.com/pankuprudhviraju1/RoleFit-AI).
 
 ## Run it
 
 You need [Node.js](https://nodejs.org) 20 or newer (or [Bun](https://bun.sh)).
 
 ```bash
+git clone https://github.com/pankuprudhviraju1/BuiltByPrudhvi.git
+cd BuiltByPrudhvi
 npm install
 npm run dev
 ```
 
-Then open http://localhost:8080
+Open the local address printed by Vite.
 
-## Choose your AI engine (first panel on the page)
+## Choose an AI engine
 
 Pick one of three options, click **Test & save**, and it is remembered in your browser only.
 
-**1. OpenAI key** — get a key at https://platform.openai.com/api-keys
-Suggested model: `gpt-4o-mini`
+**1. OpenAI** — [Create an API key](https://platform.openai.com/api-keys) and select a model available to your account.
 
-**2. Gemini key** — get a free key at https://aistudio.google.com/apikey
-Suggested model: `gemini-2.0-flash`
+**2. Gemini** — [Create an API key in AI Studio](https://aistudio.google.com/apikey) and select a supported model.
 
-**3. Local & free (Ollama)** — no key, no internet, no cost.
+**3. Local inference with Ollama** — download a model once, then run it locally without a provider key.
 
 ```bash
 # install from https://ollama.com, then:
@@ -34,27 +36,25 @@ ollama serve
 ```
 
 Suggested model: `llama3.1`. Address defaults to `http://localhost:11434`.
-With Ollama, paste your resume as **text** — local models can't read PDFs.
+For the Ollama option in this app, paste the résumé as **text**.
 
-Ollama only exists on your own machine, so the browser talks to it directly.
-That works out of the box when you run this app locally (the recommended way).
-If you use a hosted copy of the site instead, Ollama must be told to accept it:
-
-```bash
-OLLAMA_ORIGINS=* ollama serve
-```
+Run the application and Ollama on the same computer for the local workflow. The browser contacts the local Ollama server directly.
 
 ## Privacy
 
-Your API key is stored only in your browser. Each request passes it straight through this app's local server to your chosen provider — it is never saved or logged anywhere. With Ollama nothing leaves your computer at all.
+The browser stores your engine settings. With OpenAI or Gemini, the app sends requests through its server to the selected provider. With Ollama, the model runs on your computer. Use a sample résumé when testing.
 
 ## Getting a PDF
 
 Use the **Print / Save PDF** button on the result — the print layout is tuned to one clean A4 page. The LaTeX version can be compiled at https://overleaf.com or with `pdflatex`.
 
-## Build for production
+## Build and preview
 
 ```bash
 npm run build
-npm run start
+npm run preview
 ```
+
+---
+
+[BuiltByPrudhvi on GitHub](https://github.com/pankuprudhviraju1/BuiltByPrudhvi) · [Prudhvi Raju Panku](https://github.com/pankuprudhviraju1) · [LinkedIn](https://www.linkedin.com/in/p-prudhvi-raju/)
